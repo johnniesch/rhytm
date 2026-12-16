@@ -91,7 +91,15 @@ run_boot()  { cd /code && exec python bootstrap.py 2>&1; }
 run_join()  { cd /code && exec python hexnode.py join 2>&1; }
 run_guard() { cd /code && exec python guard.py 2>&1; }
 # ---- HEXLINE: NIGHTLINE panel (Xray + sing-box) and the HEX->NIGHTLINE user sync ----
-run_nightline() { cd /opt/nightline && PORT=3000 NL_PANEL_PORT=3000 NL_PANEL_ONLY=1 NL_BIND_HOST=127.0.0.1 DATA_DIR="$DATA/nightline" NL_ALLOW_EPHEMERAL=1 exec node /opt/nightline/src/index.js 2>&1; }
+run_nightline() {
+  local entry=""
+  for f in src/boot.js src/index.js; do [ -f "/opt/nightline/$f" ] && { entry="$f"; break; }; done
+  if [ -z "$entry" ]; then   # NIGHTLINE source not in the image: do not crash-loop, HEX keeps working alone
+    echo "[hexline] NIGHTLINE source (src/boot.js or src/index.js) missing in /opt/nightline: second engine disabled" >&2
+    sleep 86400; return 0
+  fi
+  cd /opt/nightline && PORT=3000 NL_PANEL_PORT=3000 NL_PANEL_ONLY=1 NL_BIND_HOST=127.0.0.1 DATA_DIR="$DATA/nightline" NL_ALLOW_EPHEMERAL=1 exec node "/opt/nightline/$entry" 2>&1; }
+nightline_present() { [ -f /opt/nightline/src/boot.js ] || [ -f /opt/nightline/src/index.js ]; }
 run_hexline()  { cd /code && exec python hexline-sync.py 2>&1; }
 
 # nginx first: Railway's health check and the "getting ready" page on the domain answer within seconds
@@ -110,7 +118,11 @@ fi
 supervise guard run_guard &   # guard bots + /jx-status
 if [ "$MODE" != "node" ]; then      # location (node) mode has no panel and no users: nothing to mirror
   supervise nightline run_nightline &   # second engine: NIGHTLINE panel on 127.0.0.1:3000
-  supervise hexline  run_hexline  &   # mirrors HEX users into NIGHTLINE, appends their links to the sub page
+  if nightline_present; then
+    supervise hexline  run_hexline  &   # mirrors HEX users into NIGHTLINE, appends their links to the sub page
+  else
+    echo "[hexline] skipped: NIGHTLINE is not in the image" >&2
+  fi
 fi
 
 # ---- last line of defence: full service restart only if guard asks for it,
