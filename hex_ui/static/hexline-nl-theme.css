@@ -1,0 +1,124 @@
+/* HEXLINE — NIGHTLINE re-skinned in HEX's glass + mint look.
+   Loaded by the HEX UI proxy (nl_embed.py) into the NIGHTLINE page shown at /dash/nightline.
+   Only applies when the page runs inside HEX (html.hx-embed); NIGHTLINE's own look is untouched elsewhere. */
+
+html.hx-embed,
+html.hx-embed[data-theme="dark"],
+html.hx-embed[data-theme="light"]{
+  --paper:#eef3fd;            /* HEX daylight glass */
+  --paper-2:rgba(255,255,255,.82);
+  --paper-3:rgba(16,32,64,.06);
+  --ink:#0f1b33;
+  --ink-soft:#3d4f6d;
+  --ink-faint:#7386a3;
+  --red:#e11d48;
+  --ok:#059669;
+  --hx-mint:#10b981;
+  --hx-mint-2:#78f5af;
+  --hx-line:rgba(16,32,64,.10);
+  --hx-line-hi:rgba(16,32,64,.20);
+  --rule:1px solid var(--hx-line);
+  --sh-c:rgba(23,42,84,.20);
+  --sh-card:rgba(23,42,84,.16);
+  --shadow:0 18px 36px -24px rgba(23,42,84,.38);
+  --shadow-sm:0 10px 22px -16px rgba(23,42,84,.30);
+  --fa-font:"Vazirmatn","Vazir","Tahoma",system-ui,sans-serif;
+  --en-font:"Chakra Petch","Vazirmatn","Vazir",ui-sans-serif,system-ui,sans-serif;
+  color-scheme:light;
+}
+
+/* the frame already has HEX's dock and title bar: hide NIGHTLINE's newspaper masthead */
+html.hx-embed .masthead,
+html.hx-embed .free-ribbon,
+html.hx-embed .sponsor-float,
+html.hx-embed .grain,
+html.hx-embed #btn-logout,
+html.hx-embed .repo-chip,
+html.hx-embed .theme-grp{display:none !important}
+
+html.hx-embed body{
+  background:
+    radial-gradient(900px 480px at 8% -10%, rgba(16,185,129,.12), transparent 60%),
+    radial-gradient(800px 460px at 100% 0%, rgba(79,70,229,.10), transparent 60%),
+    #eef3fd !important;
+  color:var(--ink);
+  font-family:var(--fa-font);
+}
+html.hx-embed .wrap{max-width:none;padding-top:14px}
+
+/* cards, panels, boxes: soft glass instead of hard offset shadows */
+html.hx-embed .card,
+html.hx-embed .kpi-box,
+html.hx-embed .status-board,
+html.hx-embed .notice,
+html.hx-embed .modal,
+html.hx-embed .perm-popover,
+html.hx-embed .scan-item,
+html.hx-embed .figure,
+html.hx-embed .conn-cell,
+html.hx-embed .specs{
+  background:var(--paper-2) !important;
+  border:1px solid var(--hx-line) !important;
+  border-radius:16px !important;
+  box-shadow:var(--shadow) !important;
+  backdrop-filter:blur(10px);
+}
+
+/* tabs */
+html.hx-embed .nav-tabs{gap:6px;border:0 !important;background:none !important;flex-wrap:wrap}
+html.hx-embed .tab-btn{
+  border:1px solid transparent !important;border-radius:11px !important;
+  background:rgba(16,32,64,.045) !important;color:var(--ink-soft) !important;box-shadow:none !important;
+  transition:.2s;
+}
+html.hx-embed .tab-btn:hover{background:rgba(16,32,64,.085) !important;color:var(--ink) !important}
+html.hx-embed .tab-btn.active,
+html.hx-embed .tab-btn[aria-selected="true"]{
+  color:#fff !important;border-color:rgba(34,197,112,.52) !important;
+  background:linear-gradient(135deg,#16ba86,#10b981 55%,#138e5a) !important;
+  box-shadow:0 6px 22px rgba(24,164,101,.22) !important;
+}
+
+/* buttons */
+html.hx-embed .btn,
+html.hx-embed .seg-btn{
+  border-radius:11px !important;border:1px solid var(--hx-line-hi) !important;
+  background:rgba(255,255,255,.9) !important;color:var(--ink) !important;box-shadow:none !important;
+  transition:.2s;
+}
+html.hx-embed .btn:hover,
+html.hx-embed .seg-btn:hover{border-color:var(--hx-mint) !important;transform:translateY(-1px)}
+html.hx-embed .btn:not(.ghost):not(.danger),
+html.hx-embed .btn.primary{
+  color:#fff !important;border-color:rgba(34,197,112,.52) !important;
+  background:linear-gradient(135deg,#16ba86,#10b981 55%,#138e5a) !important;
+  box-shadow:0 6px 22px rgba(24,164,101,.20) !important;
+}
+html.hx-embed .btn.danger{color:#fff !important;background:linear-gradient(135deg,#f43f5e,#e11d48) !important;border-color:rgba(225,29,72,.5) !important}
+
+/* inputs */
+html.hx-embed input,
+html.hx-embed select,
+html.hx-embed textarea{
+  background:rgba(255,255,255,.92) !important;color:var(--ink) !important;
+  border:1px solid var(--hx-line-hi) !important;border-radius:11px !important;box-shadow:none !important;
+}
+html.hx-embed input:focus,
+html.hx-embed select:focus,
+html.hx-embed textarea:focus{outline:2px solid rgba(65,214,155,.55) !important;border-color:#35c98c !important}
+
+/* badges, meters, tables */
+html.hx-embed .badge{border-radius:999px !important}
+html.hx-embed .meter,html.hx-embed .progress-track,html.hx-embed .mini-meter{border-radius:999px !important;overflow:hidden}
+html.hx-embed .meter > *,html.hx-embed .progress-track > *,html.hx-embed .mini-meter > *{
+  background:linear-gradient(90deg,#16ba86,#78f5af) !important;border-radius:999px !important}
+html.hx-embed table{border-collapse:separate;border-spacing:0}
+html.hx-embed th{color:var(--ink-faint);font-weight:600}
+html.hx-embed td,html.hx-embed th{border-color:var(--hx-line) !important}
+html.hx-embed a{color:#0f8f63}
+html.hx-embed ::selection{background:rgba(74,222,128,.25)}
+html.hx-embed h1,html.hx-embed h2,html.hx-embed h3{font-family:var(--en-font);letter-spacing:0}
+
+/* HEX owns the NIGHTLINE password (see nl_embed.py), hide the form that would change it */
+html.hx-embed [data-hx-hide],
+html.hx-embed #admin-password-form{display:none !important}
